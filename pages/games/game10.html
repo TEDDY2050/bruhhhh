@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rock Paper Scissors</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+button{padding:10px 14px;border-radius:10px;border:1px solid #232736;background:#161b2a;color:#e7e9ee;margin:6px}
+.info{color:#9aa3b2;margin:12px}
+</style>
+<div>
+  <div class="info">Choose your move:</div>
+  <div>
+    <button onclick="play('Rock')">🪨 Rock</button>
+    <button onclick="play('Paper')">📄 Paper</button>
+    <button onclick="play('Scissors')">✂️ Scissors</button>
+  </div>
+  <div class="info" id="out"></div>
+  <div class="info">Score: <span id="sc">0</span></div>
+  <button onclick="reset()">Reset</button>
+  </div>
+<script>
+let score=0; const moves=['Rock','Paper','Scissors'];
+function winner(a,b){if(a===b)return 'Draw'; if((a==='Rock'&&b==='Scissors')||(a==='Paper'&&b==='Rock')||(a==='Scissors'&&b==='Paper'))return 'You win'; return 'You lose'}
+function play(p){const c=moves[Math.floor(Math.random()*3)]; const r=winner(p,c); if(r==='You win')score++; else if(r==='You lose')score=Math.max(0,score-1); document.getElementById('out').textContent=`You: ${p} | CPU: ${c} → ${r}`; document.getElementById('sc').textContent=score}
+function reset(){score=0; document.getElementById('sc').textContent=score; document.getElementById('out').textContent=''}
+</script>
+

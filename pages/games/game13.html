@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Connect Four</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+.board{display:grid;grid-template-columns:repeat(7,60px);gap:8px;background:#0f1422;padding:10px;border:1px solid #232736;border-radius:12px}
+.cell{width:60px;height:60px;border-radius:50%;background:#141826;display:grid;place-items:center;cursor:pointer}
+.r{background:#e91e63}.y{background:#ffeb3b}
+.info{color:#9aa3b2;margin:10px}
+</style>
+<div class="info">Connect Four - Click columns. Red starts.</div>
+<div class="board" id="board"></div>
+<script>
+const W=7,H=6; let grid=[...Array(H)].map(()=>Array(W).fill('')); let turn='r';
+function build(){const b=document.getElementById('board'); b.innerHTML=''; for(let y=0;y<H;y++){for(let x=0;x<W;x++){const d=document.createElement('div'); d.className='cell'; d.dataset.x=x; d.onclick=()=>drop(x); b.appendChild(d)}} render();}
+function render(){document.querySelectorAll('.cell').forEach((d,i)=>{const x=i%W,y=Math.floor(i/W); d.className='cell '+(grid[y][x]||'')});}
+function drop(x){for(let y=H-1;y>=0;y--){if(!grid[y][x]){grid[y][x]=turn; turn=turn==='r'?'y':'r'; render(); if(checkWin()) {alert((turn==='r'?'Yellow':'Red')+' wins!'); reset();} return}}}
+function reset(){grid=[...Array(H)].map(()=>Array(W).fill('')); turn='r'; render();}
+function checkWin(){function line(a){return a.join('').includes('rrrr')||a.join('').includes('yyyy')} const cols=[...Array(W)].map((_,x)=>grid.map(r=>r[x])); const diags1=[],diags2=[]; for(let k=-H;k<=W;k++){diags1.push(grid.map((r,i)=>r[i+k]).filter(Boolean)); diags2.push(grid.map((r,i)=>r[W-1-i-k]).filter(Boolean));} return grid.some(line)||cols.some(line)||diags1.some(line)||diags2.some(line)}
+build();
+</script>
+

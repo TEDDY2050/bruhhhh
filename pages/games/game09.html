@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Minesweeper Lite</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+.grid{display:grid;grid-template-columns:repeat(8,30px);gap:6px}
+.cell{width:30px;height:30px;background:#141826;border:1px solid #232736;border-radius:6px;display:grid;place-items:center;cursor:pointer;font-size:14px}
+.open{background:#101520}
+.info{color:#9aa3b2;margin:10px}
+</style>
+<div class="info">Mines: 10. Left click open, right click flag.</div>
+<div class="grid" id="grid"></div>
+<script>
+const W=8,H=8,M=10; let cells=[], mines=new Set(), opened=new Set(), flags=new Set();
+function id(x,y){return x+','+y}
+function inb(x,y){return x>=0&&y>=0&&x<W&&y<H}
+function around(x,y){const a=[]; for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++){if(dx||dy){const nx=x+dx,ny=y+dy; if(inb(nx,ny)) a.push([nx,ny])}} return a}
+function init(){
+  const g=document.getElementById('grid'); g.innerHTML=''; cells=[]; mines.clear(); opened.clear(); flags.clear();
+  // place mines
+  while(mines.size<M){mines.add(id(Math.floor(Math.random()*W),Math.floor(Math.random()*H)))}
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const d=document.createElement('div'); d.className='cell'; d.dataset.x=x; d.dataset.y=y;
+    d.oncontextmenu=(e)=>{e.preventDefault(); toggleFlag(d)};
+    d.onclick=()=>open(d);
+    g.appendChild(d);
+  }
+}
+function toggleFlag(d){const k=id(+d.dataset.x,+d.dataset.y); if(opened.has(k))return; if(flags.has(k)){flags.delete(k); d.textContent=''} else {flags.add(k); d.textContent='🚩'} }
+function count(x,y){return around(x,y).filter(([a,b])=>mines.has(id(a,b))).length}
+function flood(x,y){around(x,y).forEach(([a,b])=>{const k=id(a,b); if(!opened.has(k)) open(document.querySelector(`.cell[data-x="${a}"][data-y="${b}"]`))})}
+function open(d){const x=+d.dataset.x,y=+d.dataset.y,k=id(x,y); if(opened.has(k)||flags.has(k))return; opened.add(k); d.classList.add('open'); if(mines.has(k)){d.textContent='💥'; alert('Boom!'); init(); return}
+  const n=count(x,y); d.textContent = n? n : ''; if(!n) flood(x,y);
+  if(opened.size===W*H-M) {alert('You win!'); init();}
+}
+init();
+</script>
+

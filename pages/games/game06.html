@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flappy Box</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;height:100vh}
+canvas{background:#0f1422;border:1px solid #232736;border-radius:10px}
+</style>
+<canvas id="c" width="400" height="500"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let y=200,vy=0,gravity=0.5,jump=-8;
+let pipes=[],t=0,score=0,alive=true;
+function spawn(){const gap=120, top=Math.random()*200+50; pipes.push({x:c.width,w:50,top:top,bottom:top+gap});}
+function input(){vy=jump}
+window.addEventListener('mousedown',input); window.addEventListener('keydown',e=>{if(e.code==='Space')input()});
+function step(){
+  if(!alive) return;
+  t++; if(t%90===0) spawn();
+  vy+=gravity; y+=vy; if(y<0){y=0;vy=0} if(y>c.height){alive=false;alert('Game Over');}
+  pipes.forEach(p=>{p.x-=2}); pipes = pipes.filter(p=>p.x+p.w>0);
+  pipes.forEach(p=>{ if((p.x<60 && p.x+50>40) && (y< p.top || y> p.bottom)) {alive=false; alert('Game Over');}});
+  pipes.forEach(p=>{ if(p.x===40) score++;});
+  draw(); requestAnimationFrame(step);
+}
+function draw(){
+  x.fillStyle='#0f1422'; x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#e7e9ee'; x.fillRect(40,y,20,20);
+  x.fillStyle='#16c47f'; pipes.forEach(p=>{x.fillRect(p.x,0,p.w,p.top); x.fillRect(p.x,p.bottom,p.w,c.height-p.bottom)});
+  x.fillStyle='#9aa3b2'; x.fillText('Score: '+score,10,20);
+}
+draw(); requestAnimationFrame(step);
+</script>
+

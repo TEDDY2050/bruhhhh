@@ -1,0 +1,32 @@
+/* Home page specific styles */
+.home-hero{margin:10px 0 22px;position:relative}
+.hero-wrap{position:relative;isolation:isolate;background:radial-gradient(60% 60% at 20% 20%, rgba(124,92,255,.22), transparent), radial-gradient(60% 60% at 80% 40%, rgba(61,220,255,.18), transparent);border:1px solid #202538;border-radius:16px;padding:80px 44px;overflow:hidden;min-height:78vh;display:flex;flex-direction:column;justify-content:center}
+.hero-wrap::after{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop') center/cover;opacity:.08;z-index:-1;filter:grayscale(40%)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#10131a;border:1px solid #232736;color:#e7e9ee;border-radius:999px;padding:6px 12px;margin-bottom:8px}
+.hero-title{margin:8px 0 6px;font-size:56px;line-height:1.08}
+.hero-sub{color:var(--muted);margin:0 0 14px}
+.hero-cta{display:flex;gap:10px;margin:10px 0 14px}
+.hero-stats{display:grid;grid-template-columns:repeat(4, minmax(160px,1fr));gap:14px;margin-top:6px}
+.stat{background:#0f1219;border:1px solid #202538;border-radius:12px;padding:12px;text-align:center}
+.stat .num{font-weight:800;font-size:22px}
+.stat .label{color:var(--muted);font-size:12px}
+
+/* Categories Grid */
+.categories{margin:24px 0}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cat{background:#0f1219;border:1px solid #202538;border-radius:12px;padding:16px}
+.cat h3{margin:0 0 6px;font-size:16px}
+.cat p{margin:0;color:var(--muted);font-size:12px}
+
+/* Benefits band */
+.benefits{margin:24px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.benefit{background:linear-gradient(120deg, rgba(124,92,255,.18), rgba(61,220,255,.12));border:1px solid #2a3150;border-radius:16px;padding:18px}
+.benefit h3{margin:0 0 6px}
+.benefit p{margin:0;color:var(--muted)}
+
+/* Newsletter */
+.newsletter{margin:30px 0;background:#0f1219;border:1px solid #202538;border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.newsletter .field{display:flex;align-items:center;background:#10131a;border:1px solid #232736;border-radius:999px;padding:6px 8px;flex:1}
+.newsletter input{background:transparent;border:0;color:var(--text);outline:none;padding:10px 12px;width:100%}
+.newsletter .btn-primary{white-space:nowrap}
+

@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Simon Says</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+.board{display:grid;grid-template-columns:repeat(2,120px);gap:16px}
+.pad{width:120px;height:120px;border-radius:16px;border:1px solid #232736;opacity:.8;cursor:pointer}
+.p0{background:#f44336}.p1{background:#4caf50}.p2{background:#2196f3}.p3{background:#ffeb3b}
+.active{opacity:1;box-shadow:0 0 20px rgba(255,255,255,.3) inset}
+.info{margin:12px;color:#9aa3b2}
+button{padding:8px 12px;border-radius:8px;border:1px solid #232736;background:#161b2a;color:#e7e9ee}
+</style>
+<div class="board" id="board"></div>
+<div class="info">Round: <span id="round">0</span> <button onclick="start()">Start</button></div>
+<script>
+let seq=[],user=[],round=0,active=false;
+function build(){const b=document.getElementById('board'); b.innerHTML=''; for(let i=0;i<4;i++){const d=document.createElement('div'); d.className='pad p'+i; d.onclick=()=>press(i); b.appendChild(d);} }
+function glow(i){const d=document.querySelector('.p'+i); d.classList.add('active'); setTimeout(()=>d.classList.remove('active'),300)}
+function playback(){active=false; let i=0; const t=setInterval(()=>{glow(seq[i]); i++; if(i>=seq.length){clearInterval(t); active=true;}},500)}
+function start(){seq=[];round=0;next();}
+function next(){user=[];seq.push(Math.floor(Math.random()*4)); round++; document.getElementById('round').textContent=round; playback();}
+function press(i){ if(!active) return; glow(i); user.push(i); for(let j=0;j<user.length;j++){ if(user[j]!==seq[j]){ alert('Wrong! Score: '+(round-1)); active=false; return;} } if(user.length===seq.length){ setTimeout(next,600);} }
+build();
+</script>
+

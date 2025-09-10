@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Memory Match</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+.grid{display:grid;grid-template-columns:repeat(4,80px);gap:10px;margin:20px}
+.card{width:80px;height:80px;display:grid;place-items:center;background:#141826;border:1px solid #232736;border-radius:10px;font-size:28px;cursor:pointer}
+.matched{background:#163024;border-color:#1e5a41}
+.info{color:#9aa3b2;margin-top:10px}
+button{padding:8px 12px;border-radius:8px;border:1px solid #232736;background:#161b2a;color:#e7e9ee}
+</style>
+<div>
+  <div class="grid" id="grid"></div>
+  <div class="info"><button onclick="init()">Restart</button></div>
+</div>
+<script>
+const icons = ['🍎','🍌','🍇','🍓','🍑','🥝','🍊','🍒'];
+let picks=[];let matched=new Set();
+function init(){
+  const pairs=[...icons,...icons].sort(()=>Math.random()-0.5);
+  picks=[];matched.clear();
+  const g=document.getElementById('grid'); g.innerHTML='';
+  pairs.forEach((ico,idx)=>{
+    const d=document.createElement('div');d.className='card';d.dataset.i=idx;d.dataset.v=ico;d.textContent='?';
+    d.onclick=()=>flip(d);
+    g.appendChild(d);
+  });
+}
+function flip(d){
+  const i=d.dataset.i; if(matched.has(i) || picks.some(p=>p.el===d) || picks.length===2) return;
+  d.textContent=d.dataset.v;
+  picks.push({i,el:d,v:d.dataset.v});
+  if(picks.length===2){
+    const [a,b]=picks; if(a.v===b.v){
+      matched.add(a.i); matched.add(b.i); a.el.classList.add('matched'); b.el.classList.add('matched');
+      picks=[]; if(matched.size===16) alert('You win!');
+    } else {
+      setTimeout(()=>{a.el.textContent='?'; b.el.textContent='?'; picks=[];}, 700);
+    }
+  }
+}
+init();
+</script>
+

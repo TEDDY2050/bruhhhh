@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Whack-a-Mole</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+.grid{display:grid;grid-template-columns:repeat(3,120px);gap:12px}
+.hole{width:120px;height:120px;background:#141826;border:1px solid #232736;border-radius:12px;display:grid;place-items:center;cursor:pointer}
+.mole{font-size:40px}
+.info{color:#9aa3b2;margin:10px}
+button{padding:8px 12px;border-radius:8px;border:1px solid #232736;background:#161b2a;color:#e7e9ee}
+</style>
+<div class="info">Click moles quickly! <span id="score">0</span></div>
+<div class="grid" id="grid"></div>
+<div class="info"><button onclick="start()">Start</button></div>
+<script>
+let score=0, timer=null;
+function build(){const g=document.getElementById('grid'); g.innerHTML=''; for(let i=0;i<9;i++){const d=document.createElement('div'); d.className='hole'; d.addEventListener('click',()=>hit(d)); g.appendChild(d);} }
+function spawn(){const holes=[...document.querySelectorAll('.hole')]; holes.forEach(h=>h.innerHTML=''); const i=Math.floor(Math.random()*holes.length); holes[i].innerHTML='<div class="mole">🐹</div>'}
+function hit(d){if(d.textContent){score++; document.getElementById('score').textContent=score; d.innerHTML='';}}
+function start(){score=0;document.getElementById('score').textContent=score; clearInterval(timer); timer=setInterval(spawn,700); setTimeout(()=>{clearInterval(timer); alert('Time! Score: '+score)},15000)}
+build();
+</script>
+

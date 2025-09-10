@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tetris Mini</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;height:100vh}
+canvas{background:#0f1422;border:1px solid #232736;border-radius:10px}
+.info{position:fixed;top:10px;left:50%;transform:translateX(-50%);color:#9aa3b2}
+</style>
+<div class="info">Tetris - Arrow keys to move, Up to rotate</div>
+<canvas id="c" width="240" height="400"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const COLS=10, ROWS=20, SIZE=20; x.scale(1,1);
+const shapes={
+  I:[[1,1,1,1]], J:[[1,0,0],[1,1,1]], L:[[0,0,1],[1,1,1]], O:[[1,1],[1,1]], S:[[0,1,1],[1,1,0]], T:[[0,1,0],[1,1,1]], Z:[[1,1,0],[0,1,1]]
+};
+const colors={I:'#00e5ff',J:'#3f51b5',L:'#ff9800',O:'#ffc107',S:'#4caf50',T:'#9c27b0',Z:'#f44336'};
+let board=[...Array(ROWS)].map(()=>Array(COLS).fill(0));
+let cur=null, pos={x:3,y:0}, drop=0, speed=500, last=0;
+function rndShape(){const keys=Object.keys(shapes); const k=keys[Math.floor(Math.random()*keys.length)]; return {m:shapes[k].map(r=>[...r]),k};}
+function rotate(m){return m[0].map((_,i)=>m.map(r=>r[i]).reverse());}
+function collide(b,m,off){for(let y=0;y<m.length;y++)for(let x2=0;x2<m[y].length;x2++){if(m[y][x2]&& (b[y+off.y]==null || b[y+off.y][x2+off.x]==null || b[y+off.y][x2+off.x])) return true;} return false}
+function merge(){cur.m.forEach((r,yy)=>r.forEach((v,xx)=>{if(v) board[pos.y+yy][pos.x+xx]=cur.k}))}
+function clear(){let lines=0; for(let y=board.length-1;y>=0;){if(board[y].every(v=>v)){board.splice(y,1);board.unshift(Array(COLS).fill(0));lines++;} else y--; } if(lines) speed=Math.max(120,speed-20)}
+function drawBlock(xp,yp,k){x.fillStyle=colors[k]||'#e7e9ee'; x.fillRect(xp*SIZE,yp*SIZE,SIZE-1,SIZE-1)}
+function draw(){x.fillStyle='#0f1422'; x.fillRect(0,0,c.width,c.height); board.forEach((row,y)=>row.forEach((v,xp)=>{if(v) drawBlock(xp,y,v)})); cur.m.forEach((r,yy)=>r.forEach((v,xx)=>{if(v) drawBlock(pos.x+xx,pos.y+yy,cur.k)}));}
+function step(t){if(!last) last=t; const dt=t-last; drop+=dt; if(drop>speed){pos.y++; if(collide(board,cur.m,pos)){pos.y--; merge(); clear(); cur=rndShape(); pos={x:3,y:0}; if(collide(board,cur.m,pos)){alert('Game Over'); board=[...Array(ROWS)].map(()=>Array(COLS).fill(0)); speed=500;}}
+  drop=0;}
+  draw(); requestAnimationFrame(step); last=t}
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){pos.x--; if(collide(board,cur.m,pos)) pos.x++;}
+  else if(e.key==='ArrowRight'){pos.x++; if(collide(board,cur.m,pos)) pos.x--;}
+  else if(e.key==='ArrowDown'){pos.y++; if(collide(board,cur.m,pos)) pos.y--;}
+  else if(e.key==='ArrowUp'){const r=rotate(cur.m); if(!collide(board,r,pos)) cur.m=r;}
+});
+cur=rndShape(); requestAnimationFrame(step);
+</script>
+

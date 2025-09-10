@@ -1,0 +1,30 @@
+.filters{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
+#searchInput{flex:1;min-width:180px;background:#10131a;border:1px solid #232736;color:var(--text);padding:10px 12px;border-radius:10px;outline:none}
+#sortSelect{background:#10131a;border:1px solid #232736;color:var(--text);padding:10px 12px;border-radius:10px}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding-bottom:40px}
+.game-card{background:var(--card);border:1px solid #202538;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s ease, border-color .15s ease}
+.game-card:hover{transform:translateY(-2px);border-color:#2a3150}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:flex;align-items:center;justify-content:center;color:#0e0f12;font-weight:700;font-size:22px}
+.thumb img.thumb-img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:10px 12px}
+.card-title{margin:0 0 6px;font-size:15px}
+.card-meta{display:flex;gap:8px;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;display:block}
+.modal.hidden{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.modal-dialog{position:relative;width:min(1100px,94%);margin:5vh auto;background:#0f1219;border:1px solid #202538;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden}
+.modal-close{position:absolute;top:10px;right:10px;background:#1a1d28;border:1px solid #232736;color:var(--text);border-radius:10px;padding:6px 10px;cursor:pointer}
+.modal-header{padding:14px 16px;border-bottom:1px solid #1f2230}
+.modal-body{padding:0}
+#gameFrame{display:block;width:100%;height:min(75vh,780px);border:0;background:#0a0c12}
+.featured{margin:16px 0 8px}
+.featured-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.featured-card{background:#0f1219;border:1px solid #202538;border-radius:16px;overflow:hidden}
+.featured-media{aspect-ratio:16/9;background:#0f1219;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.featured-media img.cover{width:100%;height:100%;object-fit:cover;display:block}
+.featured-body{padding:14px}
+.badge-row{display:flex;gap:8px;margin:-40px 0 6px 12px}
+.badge{font-size:12px; padding:4px 10px; border-radius:999px; background:#151a28; border:1px solid #232736; color:var(--muted)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid #1f2230}
+.play-btn{background:#7c5cff;color:#0e0f12;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+

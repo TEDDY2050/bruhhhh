@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>15-Puzzle</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;min-height:100vh}
+.grid{display:grid;grid-template-columns:repeat(4,70px);gap:8px}
+.tile{width:70px;height:70px;display:grid;place-items:center;background:#141826;border:1px solid #232736;border-radius:10px;cursor:pointer}
+.empty{background:#0f1422;border-style:dashed}
+.info{color:#9aa3b2;margin:10px}
+button{padding:8px 12px;border-radius:8px;border:1px solid #232736;background:#161b2a;color:#e7e9ee}
+</style>
+<div class="grid" id="grid"></div>
+<div class="info"><button onclick="shuffle()">Shuffle</button></div>
+<script>
+let tiles=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,null];
+function render(){const g=document.getElementById('grid'); g.innerHTML=''; tiles.forEach((v,i)=>{const d=document.createElement('div'); d.className='tile'+(v==null?' empty':''); d.textContent=v||''; d.onclick=()=>move(i); g.appendChild(d);});}
+function idxToXY(i){return [i%4,Math.floor(i/4)]}
+function swap(i,j){[tiles[i],tiles[j]]=[tiles[j],tiles[i]]}
+function move(i){const empty=tiles.indexOf(null); const [x,y]=idxToXY(i), [ex,ey]=idxToXY(empty); if((x===ex&&Math.abs(y-ey)===1)||(y===ey&&Math.abs(x-ex)===1)){swap(i,empty); render(); if(isSolved()) alert('Solved!');}}
+function shuffle(){for(let n=0;n<200;n++){const empty=tiles.indexOf(null); const [ex,ey]=idxToXY(empty); const opts=[]; [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=ex+dx,ny=ey+dy; if(nx>=0&&nx<4&&ny>=0&&ny<4) opts.push(ny*4+nx)}); swap(empty, opts[Math.floor(Math.random()*opts.length)]);} render();}
+function isSolved(){return tiles.every((v,i)=> v==null? i===15 : v===i+1)}
+render();
+</script>
+

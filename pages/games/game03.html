@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pong</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;height:100vh}
+canvas{background:#0f1422;border:1px solid #232736;border-radius:10px}
+.info{position:fixed;top:10px;left:50%;transform:translateX(-50%);color:#9aa3b2}
+</style>
+<div class="info">Pong - W/S and ArrowUp/ArrowDown</div>
+<canvas id="c" width="640" height="360"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const p={y:150,h:80,spd:6}, ai={y:150,h:80,spd:4};
+const ball={x:c.width/2,y:c.height/2,vx:4,vy:2,r:6};
+let w=false,s=false,up=false,down=false;
+window.addEventListener('keydown',e=>{if(e.key==='w')w=true; if(e.key==='s')s=true; if(e.key==='ArrowUp')up=true; if(e.key==='ArrowDown')down=true;});
+window.addEventListener('keyup',e=>{if(e.key==='w')w=false; if(e.key==='s')s=false; if(e.key==='ArrowUp')up=false; if(e.key==='ArrowDown')down=false;});
+function step(){
+  if(w)p.y-=p.spd; if(s)p.y+=p.spd; p.y=Math.max(0,Math.min(c.height-p.h,p.y));
+  ai.y+=(ball.y-(ai.y+ai.h/2))*0.06;
+  ai.y=Math.max(0,Math.min(c.height-ai.h,ai.y));
+  ball.x+=ball.vx; ball.y+=ball.vy;
+  if(ball.y<0||ball.y>c.height) ball.vy*=-1;
+  // collide player
+  if(ball.x-ball.r<20 && ball.y>p.y && ball.y<p.y+p.h){ball.vx*=-1; ball.x=20+ball.r;}
+  // collide ai
+  if(ball.x+ball.r>c.width-20 && ball.y>ai.y && ball.y<ai.y+ai.h){ball.vx*=-1; ball.x=c.width-20-ball.r;}
+  if(ball.x<0||ball.x>c.width){ball.x=c.width/2;ball.y=c.height/2;}
+  draw();
+  requestAnimationFrame(step);
+}
+function draw(){
+  x.fillStyle='#0f1422';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#e7e9ee';x.fillRect(10,p.y,6,p.h);x.fillRect(c.width-16,ai.y,6,ai.h);
+  x.beginPath();x.arc(ball.x,ball.y,ball.r,0,Math.PI*2);x.fill();
+}
+draw(); requestAnimationFrame(step);
+</script>
+

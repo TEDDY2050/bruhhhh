@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Aim Trainer</title>
+<style>
+body{margin:0;background:#0b0d12;color:#e7e9ee;font-family:system-ui;display:grid;place-items:center;height:100vh}
+canvas{background:#0f1422;border:1px solid #232736;border-radius:10px;cursor:crosshair}
+.info{position:fixed;top:10px;color:#9aa3b2}
+</style>
+<div class="info">Click targets fast! 30s</div>
+<canvas id="c" width="600" height="360"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let targets=[],score=0,time=30, timer=null;
+function spawn(){const r=10+Math.random()*15; targets.push({x: r+Math.random()*(c.width-2*r), y: r+Math.random()*(c.height-2*r), r}); if(targets.length>5) targets.shift()}
+function draw(){x.fillStyle='#0f1422';x.fillRect(0,0,c.width,c.height); targets.forEach(t=>{x.fillStyle='#e91e63';x.beginPath();x.arc(t.x,t.y,t.r,0,Math.PI*2);x.fill();}); x.fillStyle='#9aa3b2'; x.fillText('Score: '+score+' Time: '+time,10,20)}
+function tick(){time--; if(time<=0){clearInterval(timer); alert('Score: '+score)} else {spawn(); draw();}}
+c.addEventListener('mousedown',e=>{const rect=c.getBoundingClientRect(); const mx=e.clientX-rect.left,my=e.clientY-rect.top; const i=targets.findIndex(t=>Math.hypot(t.x-mx,t.y-my)<t.r); if(i>=0){targets.splice(i,1); score++; draw();}})
+function start(){score=0;time=30;targets=[]; clearInterval(timer); timer=setInterval(tick,1000); spawn(); draw();}
+start();
+</script>
+
